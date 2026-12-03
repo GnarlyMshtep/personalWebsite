@@ -32,7 +32,7 @@
                     <!-- TODO: add more, more recent pics, make AI Safety the same font as Andrew Ilyas a-styling   -->
 
                     <br><br>
-                    Outside of research and building subpar academic websites, I help out with <a href="https://cmuaisafety.com/">CASI</a>, where I organize the <a href="https://youtube.com/playlist?list=PLCzs0Wy3FWuo&si=42lpKHIhEnXoYhK8">CMU AI Safety Seminar</a>.
+                    Outside of research and building subpar academic websites, I help out with <a href="https://cmuaisafety.com/">CASI</a>, where I co-organize the <a href="https://youtube.com/playlist?list=PLCzs0Wy3FWuo&si=42lpKHIhEnXoYhK8">CMU AI Safety Seminar</a>.
                     <br><br>
                     I also enjoy <a
                     href="https://rawgnarly.com/">
@@ -56,11 +56,12 @@
                     In December, I'll be applying to PhD programs in Cryptography and theory more broadly. You can find my CV <a href="matan_shtepel_cv.pdf">here</a>.-->
 
                     <span class="links-bar">
-                        Links:
+                        <span class="links-label">Links:</span>
                         <a href="Matan_Shtepel_CV.pdf">CV</a> ·
                         <a class="brand-link substack" href="https://matanshtepel.substack.com/subscribe">Substack</a> ·
                         <a class="brand-link lw" href="https://www.lesswrong.com/users/matan-shtepel-1">LW</a> ·
-                        <a class="brand-link x" href="https://x.com/mshteps">X</a>
+                        <a class="brand-link x" href="https://x.com/mshteps">X</a> ·
+                        <a class="brand-link mail" href="mailto:matan.shtepel@gmail.com">Contact</a>
                     </span>
                 </p>
             </div>
@@ -107,7 +108,7 @@
                 <h5 id="Cryptography" class="section-subtitle">Cryptography</h5>
                 <p>Previously at CMU, UPenn, and UCLA I worked on cryptography (including zkSNARKs, MPC, PIR, ORAM, and other buzzwords). I switched to work on AI Safety because I think it is super interesting and extremely important!</p>
                 <br>
-                <ol>
+                <ol id="cryptoPapers">
                      <li>
                         <a href="https://eprint.iacr.org/2025/737">FICS and FACS: Fast IOPPs and Accumulation via Code-Switching 
                         </a> (CRYPTO '26') <br>
@@ -131,14 +132,14 @@
                         <small>We describe a construction of malicious PIR from locally decodable codes with very low overhead.</small>
                      
                     </li>
-                    <br>
-                    <li>
+                    <br class="more-paper">
+                    <li class="more-paper">
                         <a href="https://eprint.iacr.org/2023/578">DORAM revisited: Maliciously secure RAM-MPC with logarithmic overhead</a> (TCC '23) <br>
                         B. Falk, D. Noble (UPenn), R. Ostrovsky, M. Shtepel, J. Zhang (UCLA)<sup>&alpha;</sup><br>
                         <small>We give the state-of-the-art construction of maliciously-secure Distributed ORAM.</small>
                     </li>
-                    <br>
-                    <li>
+                    <br class="more-paper">
+                    <li class="more-paper">
                         
                         <p><a href="https://www.usenix.org/conference/usenixsecurity23/presentation/falk">GigaDORAM: Breaking the Billion Address Barrier</a> (USENIX '23) <br>
                             B. Falk (UPenn), R. Ostrovsky, M. Shtepel, J. Zhang (UCLA)<sup>&alpha;</sup><br>
@@ -146,14 +147,15 @@
                         </p> 
                         
                     </li>
-                    <br>
-                    <li><a href="https://doi.org/10.1080/17445760.2021.2016754"> "On Totalization of Computable Functions in a Distributive
+                    <br class="more-paper">
+                    <li class="more-paper"><a href="https://doi.org/10.1080/17445760.2021.2016754"> "On Totalization of Computable Functions in a Distributive
                             Environment" </a>,(International Journal of Parallel, Emergent and
                         Distributed Systems (GPAA))<br>
                         M. Burgin, M.Shtepel (UCLA)<sup>&alpha;</sup><br>
-                        <small><i>We investigate which classes of computations can be <i>totalized</i>, i.e. modified so every input maps to an output in a `consistent' way<small></i>
+                        <small><i>We investigate which classes of computations can be <i>totalized</i>, i.e. modified so every input maps to an output in a `consistent' way</i></small>
                     </li>
                 </ol>
+                <button class="more-toggle" onclick="toggleCryptoPapers()" id="cryptoPapersBtn">Show more ▾</button>
                 <br>
                 <!--<h2>In-Writing (added for future PhD apps)</h2>
                 <ol>
@@ -377,12 +379,12 @@
                 </div>
                 </div>
                 
-                <button class="see-more-btn" onclick="togglePhotos()" id="seeMoreBtn">See more!</button>
+                <button class="more-toggle photos-toggle" onclick="togglePhotos()" id="seeMoreBtn">Show more ▾</button>
                 
                 <div class="section">
                     <h4 id="Academic-aspiration" class="section-title">Academic Aspiration</h4>
-                <p><s>As an (aspiring) academic, I feel obligated to say there will be a blog coming soon. Don't worry! I will update twice during summer, then never again after 😏. If it will ever exist, it will probably be <a href="https://matanshtepel.substack.com/">here</a>.</s></p>
-                <p>As of Dec 2026, I made a <a href="https://matanshtepel.substack.com/">personal blog</a>! The first blog is not even about advice for PhD programs!</p>
+                <p><s>As an (aspiring) academic, I feel obligated to say there will be a blog coming soon. Don't worry! I will update twice during summer, then never again after 😏. If it will ever exist, it will probably be <a href="https://matanshtepel.substack.com/">here</a>.</s>
+                As of Dec 2026, I made a <a href="https://matanshtepel.substack.com/">personal blog</a>! The first blog is not even about advice for PhD programs!</p>
                     <!--
                     To wrap it up, here are some personal favorites from the many facets of life:
                     <div class="split-page-writing">
@@ -420,13 +422,23 @@
             </div>
 
             <script>
+            function toggleCryptoPapers() {
+                const list = document.getElementById('cryptoPapers');
+                const btn = document.getElementById('cryptoPapersBtn');
+                const expanded = list.classList.toggle('expanded');
+                btn.textContent = expanded ? 'Show less ▴' : 'Show more ▾';
+                if (!expanded) {
+                    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }
+
             function togglePhotos() {
                 const hiddenPhotos = document.getElementById('hiddenPhotos');
                 const btn = document.getElementById('seeMoreBtn');
                 
                 if (hiddenPhotos.classList.contains('show')) {
                     hiddenPhotos.classList.remove('show');
-                    btn.textContent = 'See more!';
+                    btn.textContent = 'Show more ▾';
                     // Scroll back up to the first visible photos section
                     const firstVisiblePhotoSection = document.querySelector('.image-flexbox');
                     if (firstVisiblePhotoSection) {
@@ -434,7 +446,7 @@
                     }
                 } else {
                     hiddenPhotos.classList.add('show');
-                    btn.textContent = 'Show less';
+                    btn.textContent = 'Show less ▴';
                     // Small delay to let content expand, then scroll to new photos
                     setTimeout(() => {
                         const firstHiddenPhoto = hiddenPhotos.querySelector('.image-flexbox');
