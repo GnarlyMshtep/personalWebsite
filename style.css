@@ -66,9 +66,50 @@ b, strong {
     flex: 1 1 auto;
 }
 
+.bio-row {
+    margin-bottom: 1em;
+}
+
 .quote {
     margin-bottom: 1em;
 }
+
+.links-bar {
+    display: block;
+    width: fit-content;
+    margin: 2em auto 0;
+    padding: .6em 1.2em;
+    background-color: rgb(212, 210, 208);
+    border-radius: 6px;
+    font-size: 0.75rem;
+    color: var(--brown);
+}
+
+/* the global `*` rule paints every element light gray; let the bar's color show through */
+.links-bar * {
+    background-color: transparent;
+}
+
+.links-bar a {
+    padding: 0 .1em;
+}
+
+.links-bar a:hover {
+    background-color: var(--brown);
+}
+
+.links-bar .brand-link {
+    color: var(--brand);
+}
+
+.links-bar .brand-link:hover {
+    background-color: var(--brand);
+    color: white;
+}
+
+.substack { --brand: #ff6719; }
+.lw { --brand: #5f9b65; }
+.x { --brand: #000; }
 
 .link {
     padding-top: .5vh;
@@ -91,7 +132,15 @@ b, strong {
     font-size: 2rem !important;
     line-height: 1.2;
     padding: .5em .3em;
-    color: var(--brown);
+    color: var(--lightBlack);
+    margin-left: -0.5em;
+}
+
+.section-subtitle {
+    font-size: 1.4rem;
+    line-height: 1.2;
+    padding: 1em .3em .5em;
+    color: var(--lightBlack);
     margin-left: -0.5em;
 }
 
@@ -236,20 +285,75 @@ a:hover {
 }
 
 
+/* bigger screens: scale text like a 133% browser zoom */
+@media only screen and (min-width: 801px) {
+    html {
+        font-size: 133%;
+    }
+
+    /* full, uncropped photo; bio text centered beside it */
+    .bio-row {
+        align-items: center;
+    }
+
+    .bio-row .main-pic-container {
+        flex: 0 0 40%;
+        margin: 0;
+    }
+
+    .bio-row .main-pic-container img {
+        width: 100%;
+        height: auto;
+        min-width: 0;
+        max-width: none;
+        min-height: 0;
+    }
+
+    .bio-row .main-description {
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .links-bar {
+        font-size: 1rem;
+    }
+}
+
 /*Phone adjustments*/
 
 @media only screen and (max-width: 800px) {
-    .main-pic-container img {
-        min-width: 25vw;
-
+    .main-pic-container {
+        width: 100%;
+        margin-right: 0;
     }
+
+    .main-pic-container img {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .main-description {
+        margin: 0;
+    }
+
     .page-wrapper {
-        width: 80%;
-        margin: 0 auto;
+        width: auto;
+        margin: 0 16px;
     }
     
     .main-title {
         font-size: 2.5rem;
+    }
+
+    .links-bar {
+        padding: .4em .8em;
+        font-size: 1.1rem;
+        white-space: nowrap;
+    }
+
+    .links-bar a {
+        padding: 0 .1em;
     }
 
     .col-flexbox {
