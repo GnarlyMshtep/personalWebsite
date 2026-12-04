@@ -74,10 +74,20 @@ b, strong {
     margin-bottom: 1em;
 }
 
+.title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 1em;
+}
+
+/* wrap whole links instead of overflowing */
 .links-bar {
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .2em .9em;
     width: fit-content;
-    text-align: center;
     margin: 2em auto 0;
     padding: .6em 1.2em;
     background-color: rgb(212, 210, 208);
