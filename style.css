@@ -78,7 +78,13 @@ b, strong {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
+    justify-content: space-between;
     column-gap: 1em;
+}
+
+/* the heading row already has bottom padding; match the gap above "Cryptography" */
+.title-row + .section-subtitle {
+    padding-top: .35em;
 }
 
 /* wrap whole links instead of overflowing */
